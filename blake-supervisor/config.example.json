@@ -1,0 +1,212 @@
+{
+  "poll_interval_seconds": 300,
+  "docs": {
+    "enabled": true,
+    "owner_only": true,
+    "edited_since": ""
+  },
+  "messages": {
+    "enabled": true,
+    "event_key": "im.message.receive_v1"
+  },
+  "global_auto_send": true,
+  "decision_review_required": true,
+  "bot_open_id": "ou_REPLACE_WITH_BOT_OPEN_ID",
+  "chats": {
+    "oc_REPLACE_WITH_CHAT_ID": {
+      "name": "示例群",
+      "chat_type": "group",
+      "enabled": true,
+      "auto_send": true
+    }
+  },
+  "state_path": "personal/blake-supervisor/state.json",
+  "audit_path": "personal/blake-supervisor/audit.jsonl",
+  "auto_enroll_groups": true,
+  "owner_open_id": "ou_REPLACE_WITH_OWNER_OPEN_ID",
+  "default_model": {
+    "provider": "gpt",
+    "model": "gpt-6.2-astra"
+  },
+  "model_options": [
+    {
+      "provider": "deepseek-account",
+      "model": "deepseek-flash",
+      "label": "DeepSeek Flash"
+    },
+    {
+      "provider": "deepseek-account",
+      "model": "deepseek-chat",
+      "label": "DeepSeek Chat"
+    },
+    {
+      "provider": "gpt",
+      "model": "gpt-6.2-astra",
+      "label": "gpt / gpt-6.2-astra"
+    },
+    {
+      "provider": "gpt",
+      "model": "gpt-6.2-sol",
+      "label": "gpt / gpt-6.2-sol"
+    },
+    {
+      "provider": "deep",
+      "model": "deepseek-flash",
+      "label": "deep / deepseek-flash"
+    },
+    {
+      "provider": "deep",
+      "model": "deepseek-v4-pro",
+      "label": "deep / deepseek-v4-pro"
+    }
+  ],
+  "local_agent": {
+    "enabled": true,
+    "model": {
+      "provider": "deepseek-account",
+      "model": "deepseek-chat"
+    },
+    "timeout": 240
+  },
+  "local_agents": {
+    "enabled": true,
+    "timeout": 420,
+    "order": [
+      "dsh",
+      "codex"
+    ],
+    "dsh": {
+      "type": "dsh",
+      "model": {
+        "provider": "deepseek-account",
+        "model": "deepseek-flash"
+      }
+    },
+    "codex": {
+      "type": "command",
+      "command": [
+        "codex",
+        "exec",
+        "--skip-git-repo-check",
+        "-"
+      ]
+    }
+  },
+  "constraints": [
+    {
+      "id": "c1",
+      "text": "决策类消息（上线、排期、承诺、价格、指标、发布）只进待审核，不自动发送。"
+    },
+    {
+      "id": "c2",
+      "text": "本地执行代理仅在你本人发起的消息里可用，其他人触发会被拒绝。"
+    },
+    {
+      "id": "c3",
+      "text": "数据类问题必须走 BI 查询，查不到就说明缺口，不允许估算数字。"
+    }
+  ],
+  "agent_name": "Blake",
+  "task_timeout": 900,
+  "reaction_emoji": "OK",
+  "history": {
+    "enabled": true,
+    "retention_days": 14
+  },
+  "context_enhancement": {
+    "group": {
+      "fields": [
+        "senderName",
+        "conversationTitle",
+        "threadId",
+        "chatId"
+      ],
+      "guidance": ""
+    },
+    "p2p": {
+      "fields": [
+        "senderName"
+      ]
+    }
+  },
+  "busy_mode": "queue",
+  "retention": {
+    "files_days": 15,
+    "history_days": 7,
+    "tasks_days": 60
+  },
+  "knowledge": {
+    "enabled": true,
+    "interval_hours": 24,
+    "window_days": 7,
+    "last_run": "2026-12-10T13:01:22.148466+00:00"
+  },
+  "bots": [
+    {
+      "id": "default",
+      "name": "Blake",
+      "model": null,
+      "persona": ""
+    }
+  ],
+  "presets": [
+    {
+      "id": "default",
+      "name": "默认工作区"
+    }
+  ],
+  "deliveries": {},
+  "default_bot": "default",
+  "default_preset": "default",
+  "attachments": {
+    "max_files": 20,
+    "max_mb": 30,
+    "image_max_mb": 5
+  },
+  "mirror": {
+    "enabled": true,
+    "interval": 20
+  },
+  "followup": {
+    "enabled": true,
+    "p2p": 2,
+    "group": 5,
+    "window_minutes": 10
+  },
+  "group_mention_asker": true,
+  "contacts": {},
+  "grants": {
+    "owner": {
+      "mcp": [
+        "holo-dictionary",
+        "holo-sql",
+        "jinguo-bi"
+      ],
+      "skills": "*",
+      "plugins": "*",
+      "agents": "*"
+    },
+    "others": {
+      "mcp": [
+        "holo-sql"
+      ],
+      "skills": [],
+      "plugins": [],
+      "agents": []
+    },
+    "senders": {},
+    "plugins": {
+      "jinguo-bi": [
+        "jinguo-bi"
+      ],
+      "holo": [
+        "holo-sql",
+        "holo-dictionary"
+      ],
+      "holo-analysis-plugin": [
+        "holo-dictionary",
+        "holo-sql"
+      ]
+    }
+  }
+}

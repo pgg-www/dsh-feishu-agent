@@ -1,0 +1,6 @@
+# 飞书智能体助手：装载宿主服务（Python 运行时由插件负责启动与守护）。
+- insert:
+    - id: feishu-agent
+      name: 'dsh-feishu-agent'
+      config:
+        python: python3

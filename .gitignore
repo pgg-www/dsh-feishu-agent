@@ -1,0 +1,14 @@
+node_modules/
+*.log
+.DS_Store
+blake-supervisor/config.json
+blake-supervisor/state.json
+blake-supervisor/history.sqlite3
+blake-supervisor/inbox/
+blake-supervisor/outbox/
+blake-supervisor/blake-knowledge/
+blake-supervisor/workspaces/
+blake-supervisor/*.pid
+blake-supervisor/guardian.lock
+blake-supervisor/audit.jsonl
+blake-supervisor/.state/
