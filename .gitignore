@@ -12,3 +12,4 @@ blake-supervisor/*.pid
 blake-supervisor/guardian.lock
 blake-supervisor/audit.jsonl
 blake-supervisor/.state/
+dsh-feishu-agent-0.1.0.tgz
