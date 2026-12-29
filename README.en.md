@@ -15,6 +15,13 @@ Bring DeepSeek Harness into Feishu (Lark): mention the bot in a group or DM it d
 - **Web ↔ Feishu mirror** (opt-in) and **self-updating knowledge** digest.
 - **Sidebar panel** with overview, review queue, chats and settings.
 
+## Compatibility
+
+| DSH | Plugin | Notes |
+|---|---|---|
+| 0.4.0-rc.1 | 0.2.0 | ESM host entry, `engines.dsh: ^0.4.0-rc.1`, client loads with `immediately: true` |
+| 0.2.2-rc.5 | 0.1.0 | Legacy manifest |
+
 ## Install
 
 ```sh

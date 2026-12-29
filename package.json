@@ -1,9 +1,9 @@
 {
   "name": "dsh-feishu-agent",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "飞书智能体助手：把 DeepSeek Harness 接入飞书私聊与群聊，带审核、延迟交付、群历史、细粒度授权与可视化面板。",
   "license": "MIT",
-  "type": "commonjs",
+  "type": "module",
   "main": "index.js",
   "files": [
     "index.js",
@@ -34,11 +34,12 @@
       "inject": [
         "@deepseek-ai/dsh-client-ui-sidebar",
         "@deepseek-ai/dsh-client-ui-layout"
-      ]
+      ],
+      "immediately": true
     },
     "compatibility": {
       "dshReleases": [
-        "0.2.2-rc.5"
+        "0.4.0-rc.1"
       ]
     }
   },
@@ -48,8 +49,8 @@
     "./package.json": "./package.json"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-client-ui-layout": ">=0.0.1-rc.1 <0.1.0 || >=0.1.0-rc.1 <0.2.0-0",
-    "@deepseek-ai/dsh-client-ui-sidebar": ">=0.0.1-rc.1 <0.1.0 || >=0.1.0-rc.1 <0.2.0-0"
+    "@deepseek-ai/dsh-client-ui-layout": ">=0.4.0-rc.1 <0.5.0-0",
+    "@deepseek-ai/dsh-client-ui-sidebar": ">=0.4.0-rc.1 <0.5.0-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-client-ui-layout": {
@@ -60,7 +61,8 @@
     }
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22",
+    "dsh": "^0.4.0-rc.1"
   },
   "scripts": {
     "test": "node --test test/"

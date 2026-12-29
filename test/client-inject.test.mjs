@@ -132,3 +132,13 @@ test('client module registers the sidebar entry and main panel', async () => {
   const inner = typeof tree.type === 'function' ? tree.type(tree.props || {}) : tree
   assert.ok(inner, 'panel component produced no output')
 })
+
+test('declares DSH 0.4 compatibility and ESM host exports', async () => {
+  const pkg = await manifest()
+  assert.ok(pkg.engines?.dsh, 'engines.dsh must be declared for the running DSH')
+  assert.ok(pkg.dsh?.client?.immediately === true, 'client must load immediately on 0.4')
+  const host = await import('../index.js')
+  assert.equal(typeof host.apply, 'function')
+  assert.equal(host.name, 'feishu-agent')
+  assert.ok(Array.isArray(host.inject))
+})
